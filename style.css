@@ -1,0 +1,583 @@
+/* ==========================================================
+   MENÚ DIGITAL
+   Desarrollado para:
+   Gorditacos | Blanquillos | Big Burrito | Habbibi
+==========================================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+    background:#111827;
+    color:white;
+    overflow-x:hidden;
+
+}
+
+/*==============================
+FONDO
+==============================*/
+
+.background{
+
+    position:fixed;
+    inset:0;
+
+    background:
+    radial-gradient(circle at top,#5b2c06 0%,transparent 35%),
+    radial-gradient(circle at bottom,#0f172a 0%,transparent 45%),
+    linear-gradient(160deg,#111827,#1e293b,#111827);
+
+    z-index:-2;
+
+}
+
+.background::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    backdrop-filter:blur(20px);
+
+}
+
+/*==============================
+LOADER
+==============================*/
+
+#loader{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#111827;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:99999;
+
+    transition:.5s;
+
+}
+
+.loader-content{
+
+    text-align:center;
+
+}
+
+.loader-logo{
+
+    font-size:70px;
+
+    animation:rotateLogo 2s linear infinite;
+
+}
+
+.loader-content h1{
+
+    margin-top:20px;
+
+    font-size:32px;
+
+    font-weight:700;
+
+}
+
+.loader-content span{
+
+    color:#d1d5db;
+
+}
+
+@keyframes rotateLogo{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+/*==============================
+HOME
+==============================*/
+
+#home{
+
+    width:100%;
+
+    min-height:100vh;
+
+    padding:40px 20px;
+
+}
+
+.header{
+
+    text-align:center;
+
+    margin-bottom:40px;
+
+}
+
+.header h1{
+
+    font-size:42px;
+
+    font-weight:700;
+
+}
+
+.header p{
+
+    margin-top:8px;
+
+    color:#cbd5e1;
+
+}
+
+/*==============================
+GRID
+==============================*/
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:28px;
+
+    max-width:1300px;
+
+    margin:auto;
+
+}
+
+/*==============================
+TARJETAS
+==============================*/
+
+.card{
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:30px;
+
+    backdrop-filter:blur(15px);
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    overflow:hidden;
+
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+
+}
+
+.card:hover{
+
+    transform:translateY(-8px) scale(1.02);
+
+    box-shadow:0 30px 60px rgba(0,0,0,.45);
+
+}
+
+.card:active{
+
+    transform:scale(.97);
+
+}
+
+.card img{
+
+    width:100%;
+
+    height:220px;
+
+    object-fit:cover;
+
+}
+
+.card h2{
+
+    padding:22px;
+
+    text-align:center;
+
+    font-size:22px;
+
+    font-weight:600;
+
+}
+
+/*==============================
+PÁGINAS MENÚ
+==============================*/
+
+.menu-page{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#0f172a;
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:flex-start;
+
+    overflow:auto;
+
+    padding-top:90px;
+
+    animation:fade .35s;
+
+}
+
+.menu-page.active{
+
+    display:flex;
+
+}
+
+@keyframes fade{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.98);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+/*==============================
+BOTÓN REGRESAR
+==============================*/
+
+.backButton{
+
+    position:fixed;
+
+    top:20px;
+
+    left:20px;
+
+    background:#f59e0b;
+
+    color:white;
+
+    border:none;
+
+    border-radius:50px;
+
+    padding:14px 22px;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    z-index:999;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.30);
+
+}
+
+.backButton:hover{
+
+    transform:translateY(-2px);
+
+    background:#d97706;
+
+}
+
+.backButton:active{
+
+    transform:scale(.95);
+
+}
+
+/*==============================
+IMAGEN DEL MENÚ
+==============================*/
+
+.menuImage{
+
+    width:min(95%,900px);
+
+    border-radius:22px;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.45);
+
+    margin-bottom:60px;
+
+    transition:.3s;
+
+    user-select:none;
+
+}
+
+.menuImage:hover{
+
+    transform:scale(1.01);
+
+}
+
+/*==============================
+SCROLL
+==============================*/
+
+::-webkit-scrollbar{
+
+    width:12px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#111827;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#f59e0b;
+
+    border-radius:50px;
+
+}
+
+/*==============================
+TABLET
+==============================*/
+
+@media(max-width:900px){
+
+.header h1{
+
+    font-size:34px;
+
+}
+
+.cards{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+.card img{
+
+    height:180px;
+
+}
+
+}
+
+/*==============================
+CELULAR
+==============================*/
+
+@media(max-width:650px){
+
+.header{
+
+    margin-bottom:25px;
+
+}
+
+.header h1{
+
+    font-size:30px;
+
+}
+
+.header p{
+
+    font-size:15px;
+
+}
+
+.cards{
+
+    grid-template-columns:1fr;
+
+    gap:20px;
+
+}
+
+.card{
+
+    border-radius:24px;
+
+}
+
+.card img{
+
+    height:210px;
+
+}
+
+.card h2{
+
+    font-size:20px;
+
+}
+
+.backButton{
+
+    top:15px;
+
+    left:15px;
+
+    font-size:15px;
+
+    padding:12px 18px;
+
+}
+
+.menu-page{
+
+    padding-top:75px;
+
+}
+
+.menuImage{
+
+    width:96%;
+
+}
+
+}
+
+/*==============================
+ANIMACIONES
+==============================*/
+
+.card{
+
+    animation:cardAppear .6s ease;
+
+}
+
+@keyframes cardAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.header{
+
+    animation:titleAppear .8s ease;
+
+}
+
+@keyframes titleAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(-20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*==============================
+EFECTO GLASS
+==============================*/
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+    130deg,
+    rgba(255,255,255,.15),
+    transparent 35%);
+
+    pointer-events:none;
+
+}
+
+/*==============================
+SELECCIÓN
+==============================*/
+
+::selection{
+
+    background:#f59e0b;
+
+    color:white;
+
+}

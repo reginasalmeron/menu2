@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Menú Digital</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Pantalla de carga -->
+
+    <div id="loader">
+
+        <div class="loader-content">
+
+            <div class="loader-logo">
+                🍽
+            </div>
+
+            <h1>MENÚ DIGITAL</h1>
+
+            <span>Cargando...</span>
+
+        </div>
+
+    </div>
+
+    <!-- Fondo -->
+
+    <div class="background"></div>
+
+    <!-- ========================= -->
+
+    <!-- PANTALLA PRINCIPAL -->
+
+    <!-- ========================= -->
+
+    <section id="home">
+
+        <div class="header">
+
+            <h1>MENÚ DIGITAL</h1>
+
+            <p>
+                Selecciona una tienda
+            </p>
+
+        </div>
+
+        <div class="cards">
+
+            <!-- GORDITACOS -->
+
+            <div class="card"
+                 onclick="abrirMenu('gorditacos')">
+
+                <img src="img/gorditacos.png">
+
+
+            </div>
+
+            <!-- BLANQUILLOS -->
+
+            <div class="card"
+                 onclick="abrirMenu('blanquillos')">
+
+                <img src="img/blanquillos.png">
+
+
+            </div>
+
+            <!-- BIG BURRITO -->
+
+            <div class="card"
+                 onclick="abrirMenu('bigburrito')">
+
+                <img src="img/bigburrito.png">
+
+
+            </div>
+
+            <!-- HABBIBI -->
+
+            <div class="card"
+                 onclick="abrirMenu('habbibi')">
+
+                <img src="img/habbibi.png">
+
+
+            </div>
+
+            <!-- PROMOCIONES -->
+
+            <div class="card"
+                 onclick="abrirMenu('promociones')">
+
+                <img src="img/promociones.png">
+
+
+            </div>
+
+            <!-- BEBIDAS -->
+
+            <div class="card"
+                 onclick="abrirMenu('bebidas')">
+
+                <img src="img/bebidas.png">
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+
+    <!-- MENÚ GORDITACOS -->
+
+    <!-- ========================= -->
+
+    <section class="menu-page"
+             id="gorditacos">
+
+        <button class="backButton"
+                onclick="volverInicio()">
+
+            ← Regresar
+
+        </button>
+
+        <img
+             class="menuImage"
+             src="img/menu-gorditacos.png">
+
+    </section>
+
+    <!-- ========================= -->
+
+    <!-- MENÚ BLANQUILLOS -->
+
+    <!-- ========================= -->
+
+    <section class="menu-page"
+             id="blanquillos">
+
+        <button class="backButton"
+                onclick="volverInicio()">
+
+            ← Regresar
+
+        </button>
+
+        <img
+             class="menuImage"
+             src="img/menu-blanquillos.png">
+
+    </section>
+
+    <!-- ========================= -->
+
+    <!-- MENÚ BIG BURRITO -->
+
+    <!-- ========================= -->
+
+    <section class="menu-page"
+             id="bigburrito">
+
+        <button class="backButton"
+                onclick="volverInicio()">
+
+            ← Regresar
+
+        </button>
+
+        <img
+             class="menuImage"
+             src="img/menu-bigburrito.png">
+
+    </section>
+
+    <!-- ========================= -->
+
+    <!-- MENÚ HABBIBI -->
+
+    <!-- ========================= -->
+
+    <section class="menu-page"
+             id="habbibi">
+
+        <button class="backButton"
+                onclick="volverInicio()">
+
+            ← Regresar
+
+        </button>
+
+        <img
+             class="menuImage"
+             src="img/menu-habbibi.png">
+
+    </section>
+
+    <!-- ========================= -->
+
+    <!-- PROMOCIONES -->
+
+    <!-- ========================= -->
+
+    <section class="menu-page"
+             id="promociones">
+
+        <button class="backButton"
+                onclick="volverInicio()">
+
+            ← Regresar
+
+        </button>
+
+        <img
+             class="menuImage"
+             src="img/menu-promociones.png">
+
+    </section>
+
+    <!-- ========================= -->
+
+    <!-- BEBIDAS -->
+
+    <!-- ========================= -->
+
+    <section class="menu-page"
+             id="bebidas">
+
+        <button class="backButton"
+                onclick="volverInicio()">
+
+            ← Regresar
+
+        </button>
+
+        <img
+             class="menuImage"
+             src="img/menu-bebidas.png">
+
+    </section>
+
+    <!-- JS -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
